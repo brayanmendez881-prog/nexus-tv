@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090b18">
+<title>NEXUS TV 2.0</title>
+<style>
+:root{--bg:#080b17;--panel:rgba(18,23,43,.78);--panel2:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--text:#f7f8ff;--muted:#aab2cb;--a:#a78bfa;--b:#43c7f5;--glow:rgba(167,139,250,.28);--wallpaper:none}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg)}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 80% 10%,rgba(103,80,190,.25),transparent 36%),radial-gradient(ellipse at 8% 85%,rgba(34,139,180,.2),transparent 38%),linear-gradient(125deg,#070a14,#15112b 58%,#070b17);background-image:linear-gradient(rgba(5,8,18,.48),rgba(5,8,18,.68)),var(--wallpaper),radial-gradient(ellipse at 80% 10%,rgba(103,80,190,.25),transparent 36%),radial-gradient(ellipse at 8% 85%,rgba(34,139,180,.2),transparent 38%),linear-gradient(125deg,#070a14,#15112b 58%,#070b17);background-size:cover;background-position:center;background-attachment:fixed}
+body.motion:before{content:"";position:fixed;inset:-25%;pointer-events:none;background:radial-gradient(ellipse at 30% 40%,var(--glow),transparent 35%),radial-gradient(ellipse at 75% 65%,rgba(67,199,245,.13),transparent 35%);filter:blur(20px);animation:drift 18s ease-in-out infinite alternate;z-index:0}
+@keyframes drift{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,2%) scale(1.12)}}
+button,input{font:inherit}
+button,a,input{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:4px;box-shadow:0 0 0 6px rgba(67,199,245,.14)}
+.shell{position:relative;z-index:1;width:min(1540px,92vw);margin:auto;padding:3.2vh 0 2.4vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:13px;font-weight:900;letter-spacing:.22em;font-size:clamp(16px,1.35vw,22px)}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#080b17;font-size:22px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 32px var(--glow)}
+.topright{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:12px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:rgba(10,14,30,.55)}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:5.5vh 0 3.8vh}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--b);font-weight:bold}
+h1{font-size:clamp(34px,4.7vw,68px);line-height:1.02;letter-spacing:-.05em;margin:12px 0}
+.subtitle{color:var(--muted);font-size:clamp(13px,1.15vw,17px)}
+.clock{text-align:right;min-width:190px}
+.time{font-size:clamp(37px,4.7vw,66px);font-weight:300;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.date{font-size:13px;color:var(--muted);margin-top:5px;text-transform:capitalize}
+.discover{margin:0 0 3vh;padding:18px 19px 14px;border:1px solid rgba(255,255,255,.2);border-radius:22px;background:linear-gradient(110deg,rgba(239,243,247,.94),rgba(217,225,232,.88));color:#171a22;box-shadow:0 16px 42px rgba(0,0,0,.2)}
+.discoverhead{display:flex;align-items:center;gap:25px;margin-bottom:15px}.discoverhead .eyebrow{color:#5d6878;font-size:9px}.discoverhead h2{font-size:clamp(22px,2.4vw,32px);margin:2px 0 0;letter-spacing:-.04em}.discover-tabs{display:flex;gap:18px;margin-left:12px}.discover-tab{border:0;background:transparent;color:#626a77;padding:8px 0;cursor:pointer;font-size:12px}.discover-tab.active{color:#171a22;font-weight:800;border-bottom:2px solid #171a22}.discover-tools{margin-left:auto;display:flex;gap:12px;color:#303846;font-size:17px}.feature-row{display:grid;grid-template-columns:2.2fr .65fr .65fr;gap:12px;min-height:clamp(145px,19vw,220px)}
+.feature-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;min-width:0;padding:17px;border-radius:13px;overflow:hidden;text-decoration:none;color:#fff;background:#1a2539;box-shadow:0 8px 18px rgba(25,34,48,.15);transition:transform .16s,filter .16s}
+.feature-card:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,8,18,.86),rgba(4,8,18,.2)),radial-gradient(ellipse at 75% 15%,rgba(110,166,218,.65),transparent 40%),linear-gradient(135deg,#182c46,#526b82 55%,#111a2b);z-index:0}
+.feature-card:after{content:"";position:absolute;width:55%;height:160%;right:-10%;top:-25%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);z-index:0}
+.feature-main:before{background:linear-gradient(90deg,rgba(4,8,18,.87),rgba(4,8,18,.24)),radial-gradient(ellipse at 78% 24%,rgba(80,173,205,.6),transparent 35%),linear-gradient(120deg,#101827,#334c65 48%,#17223a)}
+.side-one:before{background:linear-gradient(0deg,rgba(4,8,18,.85),rgba(4,8,18,.05)),radial-gradient(ellipse at 55% 25%,#e0ad71,transparent 38%),linear-gradient(135deg,#52778b,#d2b88c 55%,#2d4458)}
+.side-two:before{background:linear-gradient(0deg,rgba(4,8,18,.85),rgba(4,8,18,.05)),radial-gradient(ellipse at 65% 20%,#b4d7ed,transparent 38%),linear-gradient(135deg,#3b6787,#9fc2d0 55%,#425d75)}
+.feature-card>*{position:relative;z-index:1}.feature-card:hover,.feature-card:focus-visible{transform:translateY(-3px);filter:brightness(1.08)}.feature-kicker{font-size:9px;letter-spacing:.16em;font-weight:800;opacity:.82}.feature-title{font-size:clamp(15px,1.8vw,25px);font-weight:800;line-height:1.12;letter-spacing:-.03em}.feature-main .feature-title{font-size:clamp(21px,2.6vw,35px)}.feature-desc{font-size:10px;line-height:1.4;max-width:440px;color:#e3eaf3}.feature-cta{font-size:10px;font-weight:800;margin-top:3px}.discover-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:#68717e;font-size:9px}
+.quickdock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:-1vh 0 3vh}
+.quick{display:flex;align-items:center;gap:12px;text-align:left;min-height:67px;padding:12px 15px;border:1px solid var(--line);border-radius:15px;background:rgba(12,18,36,.72);color:var(--text);cursor:pointer;transition:.16s}
+.quick:hover,.quick:focus-visible{border-color:var(--b);background:rgba(67,199,245,.12);transform:translateY(-2px)}
+.quickicon{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:linear-gradient(135deg,rgba(167,139,250,.25),rgba(67,199,245,.2));font-size:20px;color:var(--b)}
+.quick b{display:block;font-size:12px}.quick small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab,.toolbtn,.themebtn,.action{border:1px solid var(--line);background:rgba(255,255,255,.055);color:var(--text);border-radius:999px;padding:9px 14px;cursor:pointer}
+.tab[aria-pressed=true],.tab:focus,.toolbtn:hover,.themebtn:hover,.action:hover{border-color:var(--a);background:rgba(167,139,250,.17)}
+.tools{display:flex;gap:8px}
+.search{width:min(230px,24vw);border:1px solid var(--line);border-radius:999px;background:rgba(5,9,20,.58);color:var(--text);padding:10px 15px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:15px 0 13px}
+.sectionhead h2{font-size:16px;margin:0;letter-spacing:.02em}
+.hint{font-size:11px;color:var(--muted)}
+.apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.app{min-height:clamp(112px,12.5vw,158px);position:relative;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--text);padding:17px;border-radius:19px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));transition:transform .16s,border-color .16s,background .16s;overflow:hidden}
+.app:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-42px;top:-50px;background:var(--tile,rgba(167,139,250,.2));filter:blur(22px);opacity:.7;pointer-events:none}
+.app:focus,.app:hover{transform:translateY(-3px) scale(1.012);border-color:var(--a);background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.07));box-shadow:0 12px 34px rgba(0,0,0,.22),0 0 0 1px var(--glow)}
+.glyph{position:relative;z-index:1;width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:23px;font-weight:bold;background:rgba(255,255,255,.11);color:var(--brand,#fff)}
+.appname{position:relative;z-index:1;font-size:clamp(13px,1.05vw,16px);font-weight:750}
+.apptype{position:relative;z-index:1;font-size:10px;color:var(--muted);margin-top:5px}
+.star{position:absolute;z-index:2;right:12px;bottom:14px;color:#ffe08a;font-size:13px}
+.lower{display:grid;grid-template-columns:1.25fr 1fr;gap:13px;margin-top:18px}
+.panel{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(12px);border-radius:18px;padding:17px 19px}
+.paneltitle{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.themes{display:flex;gap:8px;flex-wrap:wrap}
+.themebtn{padding:8px 12px;font-size:11px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--dot)}
+.panelnote{font-size:11px;color:var(--muted);line-height:1.55}
+.footer{display:flex;justify-content:space-between;gap:12px;margin-top:15px;color:var(--muted);font-size:10px}
+.overlay{display:none;position:fixed;z-index:10;inset:0;background:rgba(2,5,14,.78);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:18px}
+.overlay.open{display:flex}
+.dialog{width:min(560px,96vw);max-height:88vh;overflow:auto;background:#11172b;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 25px 90px #0009}
+.dialog h2{margin:0 0 7px;font-size:22px}
+.dialog p{color:var(--muted);font-size:12px;line-height:1.5}
+.field{display:grid;gap:6px;margin:13px 0}
+.field label{font-size:12px;color:var(--muted)}
+.field input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#080e1e;color:white}
+.dialogactions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.action.primary{background:linear-gradient(120deg,var(--a),var(--b));color:#080b17;font-weight:bold;border:0}
+.toast{position:fixed;z-index:20;bottom:22px;left:50%;transform:translateX(-50%);background:#171f36;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:12px;display:none}
+.toast.show{display:block}
+.hidden{display:none!important}
+@media(max-width:900px){.feature-row{grid-template-columns:1.5fr 1fr}.feature-main{grid-row:span 2}.feature-side{min-height:95px}.quickdock{grid-template-columns:repeat(2,minmax(0,1fr))}.apps{grid-template-columns:repeat(3,minmax(0,1fr))}.lower{grid-template-columns:1fr}.hero{margin:4vh 0 3vh}}
+@media(max-width:600px){.discover{padding:14px}.discoverhead{gap:10px;flex-wrap:wrap}.discover-tabs{margin-left:0;gap:12px}.discover-tools{display:none}.feature-row{grid-template-columns:1fr 1fr;min-height:260px}.feature-main{grid-column:1/-1;grid-row:auto;min-height:150px}.feature-side{min-height:100px}.discover-foot{display:block;line-height:1.5}.quick{padding:10px;gap:8px}.quickicon{width:32px;height:32px}.quick b{font-size:11px}.shell{width:92vw;padding-top:20px}.hero{display:block}.clock{text-align:left;margin-top:18px}.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.app{min-height:118px;padding:13px}.topright .pill{display:none}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.footer{display:block;line-height:1.7}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="motion">
+<main class="shell">
+<header class="top">
+  <div class="brand"><div class="logo">N</div><span>NEXUS TV</span></div>
+  <div class="topright"><span class="pill" id="status">EXPERIENCIA PERSONAL</span><span id="clockMini">● EN LÍNEA</span></div>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">Tu entretenimiento, en un solo lugar</div><h1 id="greeting">Buenas noches.</h1><div class="subtitle">Una experiencia simple, elegante y hecha para tu pantalla.</div></div>
+  <div class="clock"><div class="time" id="clock">--:--</div><div class="date" id="date">Cargando fecha…</div></div>
+</section>
+<section class="discover" aria-label="Descubre contenido">
+ <div class="discoverhead"><div><div class="eyebrow">NEXUS DISCOVER</div><h2>Para ti</h2></div><nav class="discover-tabs" aria-label="Contenido"><button class="discover-tab active" data-discover="explore">Explorar</button><button class="discover-tab" data-discover="movies">Películas</button><button class="discover-tab" data-discover="shows">Series</button></nav><div class="discover-tools"><span>◉</span><span>⌕</span><span>⚙</span></div></div>
+ <div class="feature-row">
+  <a class="feature-card feature-main" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="feature-kicker">RECOMENDADO · EXPLORAR</span><span class="feature-title">Tu próxima historia<br>comienza aquí.</span><span class="feature-desc">Descubre películas, series, documentales y contenido para todos tus momentos.</span><span class="feature-cta">Explorar contenido ↗</span></a>
+  <a class="feature-card feature-side side-one" href="https://www.primevideo.com/" target="_blank" rel="noopener"><span class="feature-kicker">CINE Y SERIES</span><span class="feature-title">Grandes historias.<br>Una sola pantalla.</span><span class="feature-cta">Ver Prime Video ↗</span></a>
+  <a class="feature-card feature-side side-two" href="https://www.disneyplus.com/" target="_blank" rel="noopener"><span class="feature-kicker">UNIVERSOS PARA TODOS</span><span class="feature-title">Historias que<br>te conectan.</span><span class="feature-cta">Ver Disney+ ↗</span></a>
+ </div>
+ <div class="discover-foot"><span>Una portada editorial de acceso rápido; el contenido se abre en el servicio correspondiente.</span><span>*La disponibilidad depende del país, modelo, cuenta y servicio. Los accesos web no instalan apps.</span></div>
+</section>
+<section class="quickdock" aria-label="Accesos rápidos del televisor">
+ <button class="quick" id="homeShortcut"><span class="quickicon">⌂</span><span><b>Inicio TV</b><small>Menú Samsung</small></span></button>
+ <button class="quick" id="sourceShortcut"><span class="quickicon">▣</span><span><b>Entradas HDMI</b><small>Cambiar fuente</small></span></button>
+ <button class="quick" id="settingsShortcut"><span class="quickicon">⚙</span><span><b>Configuración</b><small>Ajustes del TV</small></span></button>
+ <button class="quick" id="appsShortcut"><span class="quickicon">▦</span><span><b>Aplicaciones</b><small>Ver plataformas</small></span></button>
+</section>
+<div class="toolbar">
+  <nav class="tabs" aria-label="Categorías">
+    <button class="tab" data-filter="all" aria-pressed="true">Todo</button><button class="tab" data-filter="video" aria-pressed="false">Video</button><button class="tab" data-filter="music" aria-pressed="false">Música</button><button class="tab" data-filter="web" aria-pressed="false">Web</button><button class="tab" data-filter="favorites" aria-pressed="false">★ Favoritos</button>
+  </nav>
+  <div class="tools"><input class="search" id="search" type="search" placeholder="Buscar aplicación…" aria-label="Buscar aplicación"><button class="toolbtn" id="settingsBtn">⚙ Ajustes</button></div>
+</div>
+<div class="sectionhead"><h2 id="sectionTitle">Tus aplicaciones</h2><span class="hint">Flechas para moverte · OK para abrir · MENU para ajustes</span></div>
+<nav class="apps" id="apps" aria-label="Aplicaciones">
+  <a class="app" href="https://www.youtube.com/" target="_blank" rel="noopener" data-name="YouTube" data-cat="video" data-keywords="videos canales" style="--brand:#ff6262;--tile:#ff333355"><span class="glyph">▶</span><span><span class="appname">YouTube</span><span class="apptype">Videos y canales</span></span></a>
+  <a class="app" href="https://www.netflix.com/" target="_blank" rel="noopener" data-name="Netflix" data-cat="video" data-keywords="series películas" style="--brand:#ff4659;--tile:#e5091455"><span class="glyph">N</span><span><span class="appname">Netflix</span><span class="apptype">Series y películas</span></span></a>
+  <a class="app" href="https://www.primevideo.com/" target="_blank" rel="noopener" data-name="Prime Video" data-cat="video" data-keywords="amazon películas" style="--brand:#5acbff;--tile:#00a8e855"><span class="glyph">▶</span><span><span class="appname">Prime Video</span><span class="apptype">Películas y series</span></span></a>
+  <a class="app" href="https://www.disneyplus.com/" target="_blank" rel="noopener" data-name="Disney+" data-cat="video" data-keywords="películas series" style="--brand:#91baff;--tile:#1459d855"><span class="glyph">✦</span><span><span class="appname">Disney+</span><span class="apptype">Historias y originales</span></span></a>
+  <a class="app" href="https://www.max.com/" target="_blank" rel="noopener" data-name="Max" data-cat="video" data-keywords="hbo películas" style="--brand:#b6a2ff;--tile:#673ce855"><span class="glyph">M</span><span><span class="appname">Max</span><span class="apptype">Series y cine</span></span></a>
+  <a class="app" href="https://open.spotify.com/" target="_blank" rel="noopener" data-name="Spotify" data-cat="music" data-keywords="música podcast" style="--brand:#67e69b;--tile:#1ed76055"><span class="glyph">♫</span><span><span class="appname">Spotify</span><span class="apptype">Música y podcasts</span></span></a>
+  <a class="app" href="https://www.twitch.tv/" target="_blank" rel="noopener" data-name="Twitch" data-cat="video" data-keywords="directos streaming juegos" style="--brand:#b99aff;--tile:#9146ff55"><span class="glyph">▣</span><span><span class="appname">Twitch</span><span class="apptype">Directos y gaming</span></span></a>
+  <a class="app" href="https://www.google.com/" target="_blank" rel="noopener" data-name="Google" data-cat="web" data-keywords="buscar internet" style="--brand:#8fc8ff;--tile:#4285f455"><span class="glyph">G</span><span><span class="appname">Google</span><span class="apptype">Buscar en internet</span></span></a>
+  <a class="app" href="https://www.youtube.com/" target="_blank" rel="noopener" data-name="YouTube Music" data-cat="music" data-keywords="música" style="--brand:#ff6b72;--tile:#ff003355"><span class="glyph">♫</span><span><span class="appname">YouTube Music</span><span class="apptype">Música y mixes</span></span></a>
+  <a class="app" href="https://www.google.com/maps" target="_blank" rel="noopener" data-name="Maps" data-cat="web" data-keywords="mapas lugares" style="--brand:#8ee2bb;--tile:#34a85355"><span class="glyph">⌖</span><span><span class="appname">Maps</span><span class="apptype">Explorar lugares</span></span></a>
+  <a class="app" href="https://www.paramountplus.com/" target="_blank" rel="noopener" data-name="Paramount+" data-cat="video" data-keywords="películas series paramount" style="--brand:#9bbcff;--tile:#0064d955"><span class="glyph">P+</span><span><span class="appname">Paramount+</span><span class="apptype">Series y películas</span></span></a>
+  <a class="app" href="https://www.crunchyroll.com/" target="_blank" rel="noopener" data-name="Crunchyroll" data-cat="video" data-keywords="anime manga" style="--brand:#ffad55;--tile:#f4752155"><span class="glyph">CR</span><span><span class="appname">Crunchyroll</span><span class="apptype">Anime</span></span></a>
+  <a class="app" href="https://www.vix.com/" target="_blank" rel="noopener" data-name="ViX" data-cat="video" data-keywords="series novelas deportes latino" style="--brand:#ffb3d2;--tile:#8b2b9f55"><span class="glyph">ViX</span><span><span class="appname">ViX</span><span class="apptype">Series y entretenimiento</span></span></a>
+  <a class="app" href="https://www.pluto.tv/" target="_blank" rel="noopener" data-name="Pluto TV" data-cat="video" data-keywords="televisión gratis canales" style="--brand:#b6a2ff;--tile:#5b42c855"><span class="glyph">P</span><span><span class="appname">Pluto TV</span><span class="apptype">Canales y contenido gratis</span></span></a>
+  <a class="app" href="https://tubitv.com/" target="_blank" rel="noopener" data-name="Tubi" data-cat="video" data-keywords="películas gratis" style="--brand:#b7ef62;--tile:#8bc53f55"><span class="glyph">T</span><span><span class="appname">Tubi</span><span class="apptype">Películas gratis*</span></span></a>
+  <a class="app" href="https://www.plex.tv/" target="_blank" rel="noopener" data-name="Plex" data-cat="video" data-keywords="películas televisión biblioteca" style="--brand:#ffcb6b;--tile:#e5a00d55"><span class="glyph">P</span><span><span class="appname">Plex</span><span class="apptype">Streaming y biblioteca</span></span></a>
+  <a class="app" href="https://www.deezer.com/" target="_blank" rel="noopener" data-name="Deezer" data-cat="music" data-keywords="música audio" style="--brand:#ff9acb;--tile:#a238d855"><span class="glyph">♫</span><span><span class="appname">Deezer</span><span class="apptype">Música</span></span></a>
+  <a class="app" href="https://music.apple.com/" target="_blank" rel="noopener" data-name="Apple Music" data-cat="music" data-keywords="música apple" style="--brand:#ff9eb0;--tile:#fa243c55"><span class="glyph">♫</span><span><span class="appname">Apple Music</span><span class="apptype">Música y radio</span></span></a>
+  <a class="app" href="https://music.amazon.com/" target="_blank" rel="noopener" data-name="Amazon Music" data-cat="music" data-keywords="música amazon" style="--brand:#76d8ff;--tile:#25b8e855"><span class="glyph">♫</span><span><span class="appname">Amazon Music</span><span class="apptype">Música</span></span></a>
+  <a class="app" href="https://soundcloud.com/" target="_blank" rel="noopener" data-name="SoundCloud" data-cat="music" data-keywords="música artistas mixes" style="--brand:#ffad70;--tile:#ff550055"><span class="glyph">☁</span><span><span class="appname">SoundCloud</span><span class="apptype">Música y creadores</span></span></a>
+  <a class="app" href="https://www.samsungtvplus.com/" target="_blank" rel="noopener" data-name="Samsung TV Plus" data-cat="video" data-keywords="canales televisión samsung gratis" style="--brand:#9ec8ff;--tile:#2874d855"><span class="glyph">S+</span><span><span class="appname">Samsung TV Plus</span><span class="apptype">Canales gratuitos*</span></span></a>
+  <a class="app" href="https://www.rtvcplay.co/" target="_blank" rel="noopener" data-name="RTVCPlay" data-cat="video" data-keywords="colombia películas series cultura" style="--brand:#91e2d0;--tile:#159e8b55"><span class="glyph">R</span><span><span class="appname">RTVCPlay</span><span class="apptype">Contenido colombiano</span></span></a>
+  <a class="app" href="https://www.clarovideo.com/" target="_blank" rel="noopener" data-name="Claro video" data-cat="video" data-keywords="películas series colombia" style="--brand:#ff7777;--tile:#e5393955"><span class="glyph">C</span><span><span class="appname">Claro video</span><span class="apptype">Cine y televisión</span></span></a>
+  <a class="app" href="https://www.viki.com/" target="_blank" rel="noopener" data-name="Viki" data-cat="video" data-keywords="doramas k drama series asiáticas" style="--brand:#9fc5ff;--tile:#3e70c855"><span class="glyph">V</span><span><span class="appname">Viki</span><span class="apptype">Dramas y cine asiático</span></span></a>
+  <a class="app" href="https://www.mubi.com/" target="_blank" rel="noopener" data-name="MUBI" data-cat="video" data-keywords="cine independiente autor" style="--brand:#a8c9ff;--tile:#3762b755"><span class="glyph">M</span><span><span class="appname">MUBI</span><span class="apptype">Cine de autor</span></span></a>
+</nav>
+<section class="lower">
+  <div class="panel"><div class="paneltitle">Ambiente NEXUS · Temas</div><div class="themes">
+    <button class="themebtn" data-theme="violet" style="--dot:#a78bfa"><i class="dot"></i>Violet night</button>
+    <button class="themebtn" data-theme="ocean" style="--dot:#43c7f5"><i class="dot"></i>Deep ocean</button>
+    <button class="themebtn" data-theme="emerald" style="--dot:#48d6a0"><i class="dot"></i>Emerald</button>
+    <button class="themebtn" data-theme="sunset" style="--dot:#ff9a67"><i class="dot"></i>Sunset</button>
+  </div></div>
+  <div class="panel"><div class="paneltitle">Control rápido</div><div class="panelnote">Pulsa MENU o el botón Ajustes para personalizar el fondo, activar el movimiento ambiental y añadir tus propios accesos directos. Los cambios se guardan en este navegador cuando el dispositivo lo permite.</div></div>
+</section>
+<footer class="footer"><span>NEXUS TV 2.1 · DISEÑADO PARA SAMSUNG TIZEN FULL HD</span><span>HOME vuelve al menú Samsung · SOURCE cambia HDMI · ESC/BACK cierra ventanas</span></footer>
+</main>
+<div class="overlay" id="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+ <div class="dialog"><h2 id="settingsTitle">Ajustes de NEXUS</h2><p>Personaliza tu pantalla. No cambia ni modifica el sistema Tizen.</p>
+  <div class="field"><label for="wallUrl">Imagen de fondo (URL https://)</label><input id="wallUrl" type="url" placeholder="https://…/mi-fondo.jpg"></div>
+  <div class="field"><label for="customName">Nombre del acceso nuevo</label><input id="customName" type="text" maxlength="24" placeholder="Ej. Mi página"></div>
+  <div class="field"><label for="customUrl">Dirección web del acceso (https://)</label><input id="customUrl" type="url" placeholder="https://ejemplo.com"></div>
+  <div class="dialogactions"><button class="action" id="clearWall">Quitar fondo</button><button class="action" id="motionToggle">Movimiento: activado</button><button class="action" id="addApp">Añadir acceso</button><button class="action primary" id="closeSettings">Listo</button></div>
+  <p>Consejo: usa imágenes JPG/PNG alojadas en una dirección HTTPS pública. En algunos navegadores de TV, el guardado local o la apertura de enlaces externos puede estar limitado.</p>
+ </div>
+</div>
+<div class="overlay" id="systemInfo" role="dialog" aria-modal="true" aria-labelledby="systemInfoTitle">
+ <div class="dialog"><h2 id="systemInfoTitle">Acceso al televisor Samsung</h2><p id="systemInfoText">Para controlar funciones del televisor, utiliza el control remoto Samsung. El navegador no puede cambiar por sí solo las entradas ni abrir los ajustes internos.</p>
+  <div class="dialogactions"><button class="action primary" id="systemInfoClose">Entendido</button></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const appGrid=$('apps'), settings=$('settings'), search=$('search');
+const themes={violet:['#080b17','#a78bfa','#43c7f5','rgba(167,139,250,.28)'],ocean:['#06131e','#43c7f5','#2dd4bf','rgba(67,199,245,.25)'],emerald:['#071711','#48d6a0','#b3e66b','rgba(72,214,160,.23)'],sunset:['#1b0c17','#ff9a67','#f472b6','rgba(255,154,103,.23)']};
+let filter='all', motion=true, customApps=[];
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2300)}
+function safeStore(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function getStore(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+function tick(){const n=new Date(),h=n.getHours();$('clock').textContent=new Intl.DateTimeFormat('es-CO',{hour:'2-digit',minute:'2-digit',hour12:false}).format(n);$('date').textContent=new Intl.DateTimeFormat('es-CO',{weekday:'long',day:'numeric',month:'long'}).format(n);$('greeting').textContent=h<12?'Buenos días.':h<19?'Buenas tardes.':'Buenas noches.'}
+tick();setInterval(tick,15000);
+function applyTheme(name,save){const t=themes[name]||themes.violet;document.documentElement.style.setProperty('--bg',t[0]);document.documentElement.style.setProperty('--a',t[1]);document.documentElement.style.setProperty('--b',t[2]);document.documentElement.style.setProperty('--glow',t[3]);if(save!==false)safeStore('nexus-theme',name)}
+function applyMotion(){document.body.classList.toggle('motion',motion);$('motionToggle').textContent='Movimiento: '+(motion?'activado':'desactivado');safeStore('nexus-motion',motion?'1':'0')}
+function applyWall(url){if(url&&/^https:\/\/[^ ]+/i.test(url)){document.documentElement.style.setProperty('--wallpaper','url("'+url.replace(/["\\)]/g,'')+'")');$('wallUrl').value=url}else{document.documentElement.style.setProperty('--wallpaper','none');$('wallUrl').value=''}}
+function buildCustom(){customApps.forEach((a,i)=>{const el=document.createElement('a');el.className='app';el.href=a.url;el.target='_blank';el.rel='noopener';el.dataset.name=a.name;el.dataset.cat='web';el.dataset.keywords='personalizado';el.style.setProperty('--brand','#b7a5ff');el.innerHTML='<span class="glyph">↗</span><span><span class="appname"></span><span class="apptype">Acceso personalizado</span></span>';el.querySelector('.appname').textContent=a.name;appGrid.appendChild(el)})}
+function render(){const q=search.value.trim().toLocaleLowerCase('es');let visible=0;Array.from(appGrid.querySelectorAll('.app')).forEach(el=>{const name=(el.dataset.name||'').toLocaleLowerCase('es'),keys=(el.dataset.keywords||'').toLocaleLowerCase('es');const fav=el.dataset.favorite==='1';const cat=el.dataset.cat||'web';const ok=(filter==='all'||(filter==='favorites'&&fav)||filter===cat)&&(!q||name.includes(q)||keys.includes(q));el.classList.toggle('hidden',!ok);if(ok)visible++});$('sectionTitle').textContent=filter==='favorites'?'Tus favoritos':filter==='all'?'Tus aplicaciones':filter==='video'?'Video':filter==='music'?'Música':'Web';if(!visible)toast('No hay aplicaciones que coincidan.')}
+function setFilter(f){filter=f;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===f)));render();const first=appGrid.querySelector('.app:not(.hidden)');if(first)first.focus()}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
+document.querySelectorAll('[data-discover]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-discover]').forEach(x=>x.classList.toggle('active',x===b));const f=b.dataset.discover;setFilter(f==='movies'||f==='shows'?'video':'all');document.querySelector('.sectionhead').scrollIntoView({behavior:'smooth',block:'center'});if(f==='movies')toast('Catálogo de películas: explora los servicios de video');if(f==='shows')toast('Catálogo de series: explora los servicios de video')}));
+document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{applyTheme(b.dataset.theme);toast('Tema actualizado')}));
+search.addEventListener('input',render);
+$('settingsBtn').addEventListener('click',openSettings);
+const systemInfo=$('systemInfo');
+function showSystemInfo(title,message){$('systemInfoTitle').textContent=title;$('systemInfoText').textContent=message;systemInfo.classList.add('open');$('systemInfoClose').focus()}
+$('systemInfoClose').addEventListener('click',()=>{systemInfo.classList.remove('open')});
+systemInfo.addEventListener('click',e=>{if(e.target===systemInfo)systemInfo.classList.remove('open')});
+$('homeShortcut').addEventListener('click',()=>showSystemInfo('Volver al inicio Samsung','Pulsa el botón HOME o SMART HUB del control remoto para volver a la pantalla principal del televisor. NEXUS se ejecuta dentro del navegador y no puede reemplazar el inicio de Tizen.'));
+$('sourceShortcut').addEventListener('click',()=>showSystemInfo('Cambiar a HDMI','Pulsa SOURCE o el botón de selección de entrada del control remoto Samsung. Si tu control no tiene SOURCE, abre HOME y busca Origen / Fuente. Selecciona HDMI 1 o HDMI 2 según el dispositivo conectado. El navegador no puede cambiar la entrada por sí mismo.'));
+$('settingsShortcut').addEventListener('click',()=>showSystemInfo('Configuración del televisor','Pulsa HOME y entra en Configuración (icono de engranaje). Allí puedes ajustar imagen, sonido, red, emisión y soporte. NEXUS no puede abrir directamente los ajustes internos de Tizen.'));
+$('appsShortcut').addEventListener('click',()=>{document.querySelector('.toolbar').scrollIntoView({behavior:'smooth',block:'center'});setFilter('all');const first=appGrid.querySelector('.app:not(.hidden)');if(first)first.focus()});
+function openSettings(){settings.classList.add('open');$('wallUrl').focus()}
+function closeSettings(){settings.classList.remove('open');$('settingsBtn').focus()}
+$('closeSettings').addEventListener('click',closeSettings);
+$('motionToggle').addEventListener('click',()=>{motion=!motion;applyMotion()});
+$('clearWall').addEventListener('click',()=>{applyWall('');safeStore('nexus-wall','');toast('Fondo eliminado')});
+$('wallUrl').addEventListener('change',()=>{const v=$('wallUrl').value.trim();if(v&&!/^https:\/\//i.test(v)){toast('La dirección debe comenzar por https://');return}applyWall(v);safeStore('nexus-wall',v);toast(v?'Fondo actualizado':'Fondo eliminado')});
+$('addApp').addEventListener('click',()=>{const name=$('customName').value.trim(),url=$('customUrl').value.trim();if(!name||!/^https:\/\//i.test(url)){toast('Escribe un nombre y una URL HTTPS válida');return}customApps.push({name,url});safeStore('nexus-custom',JSON.stringify(customApps));const old=appGrid.querySelectorAll('.app[data-cat="web"]');old.forEach(()=>{});const el=document.createElement('a');el.className='app';el.href=url;el.target='_blank';el.rel='noopener';el.dataset.name=name;el.dataset.cat='web';el.dataset.keywords='personalizado';el.style.setProperty('--brand','#b7a5ff');const glyph=document.createElement('span');glyph.className='glyph';glyph.textContent='↗';const wrap=document.createElement('span'),nm=document.createElement('span'),tp=document.createElement('span');nm.className='appname';nm.textContent=name;tp.className='apptype';tp.textContent='Acceso personalizado';wrap.append(nm,tp);el.append(glyph,wrap);appGrid.append(el);$('customName').value='';$('customUrl').value='';render();toast('Acceso añadido')});
+appGrid.addEventListener('click',e=>{const a=e.target.closest('.app');if(!a)return;if(e.type==='click'&&e.detail===0)return});
+appGrid.addEventListener('contextmenu',e=>{const a=e.target.closest('.app');if(!a)return;e.preventDefault();const current=a.dataset.favorite==='1';a.dataset.favorite=current?'0':'1';safeStore('nexus-favs',JSON.stringify(Array.from(appGrid.querySelectorAll('.app')).filter(x=>x.dataset.favorite==='1').map(x=>x.dataset.name)));toast(current?'Quitado de favoritos':'Añadido a favoritos')});
+function restore(){applyTheme(getStore('nexus-theme','violet'),false);motion=getStore('nexus-motion','1')==='1';applyMotion();const wall=getStore('nexus-wall','');applyWall(wall);try{customApps=JSON.parse(getStore('nexus-custom','[]'))||[]}catch(e){customApps=[]}buildCustom();try{const favs=JSON.parse(getStore('nexus-favs','[]'))||[];appGrid.querySelectorAll('.app').forEach(a=>{if(favs.includes(a.dataset.name))a.dataset.favorite='1'})}catch(e){}}
+restore();
+const focusables=()=>Array.from(document.querySelectorAll('a.app:not(.hidden),button:not([disabled]),input:not([disabled])')).filter(x=>x.offsetParent!==null);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'||e.key==='Backspace'||e.key==='BrowserBack'){if(settings.classList.contains('open')){closeSettings();e.preventDefault()}if(systemInfo.classList.contains('open')){systemInfo.classList.remove('open');e.preventDefault()}return}
+ if(e.key==='m'||e.key==='M'){if(!settings.classList.contains('open')){openSettings();e.preventDefault()}return}
+ if((e.key==='f'||e.key==='F')&&document.activeElement.classList.contains('app')){const a=document.activeElement;a.dataset.favorite=a.dataset.favorite==='1'?'0':'1';safeStore('nexus-favs',JSON.stringify(Array.from(appGrid.querySelectorAll('.app')).filter(x=>x.dataset.favorite==='1').map(x=>x.dataset.name)));toast(a.dataset.favorite==='1'?'Añadido a favoritos':'Quitado de favoritos');e.preventDefault();return}
+ if(settings.classList.contains('open'))return;
+ const arrows=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];if(!arrows.includes(e.key))return;
+ const items=focusables(),current=document.activeElement;let idx=items.indexOf(current);
+ if(idx<0){const first=appGrid.querySelector('.app:not(.hidden)');if(first)first.focus();e.preventDefault();return}
+ if(current.classList.contains('app')){const cards=Array.from(appGrid.querySelectorAll('.app:not(.hidden)'));let i=cards.indexOf(current);const cols=window.innerWidth<600?2:window.innerWidth<900?3:5;if(e.key==='ArrowRight')i=Math.min(cards.length-1,i+1);if(e.key==='ArrowLeft')i=Math.max(0,i-1);if(e.key==='ArrowDown')i=Math.min(cards.length-1,i+cols);if(e.key==='ArrowUp')i=Math.max(0,i-cols);if(cards[i])cards[i].focus();e.preventDefault()}
+});
+document.addEventListener('click',e=>{if(e.target===settings)closeSettings()});
+})();
+</script>
+</body></html>
